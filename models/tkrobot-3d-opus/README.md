@@ -10,6 +10,8 @@ A rigged, animated 3D version of T Krobot, measured from `stickers/happy.png` an
 | `print/tkrobot-{black,grey,white,red,base}.stl` | The same piece split by colour for multi-material printing; import them together as one object |
 | `renders/` | Reference renders |
 
+The 3D model (`tkrobot.glb`) is free for personal and classroom use. Do not sell it, or suggest that Tinkertanker endorses what you make with it.
+
 ## Rig
 
 The model faces +Z, stands on y = 0 and is about 1.07 units tall. `L` and `R` are the robot's own left and right.

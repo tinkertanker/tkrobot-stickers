@@ -6,6 +6,12 @@
     "deploy": "npm run build && python3 tools/scripts/test_site_guidance.py && wrangler deploy"
   },
   "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "esbuild": "0.28.2",
+    "meshoptimizer": "1.3.0",
+    "three": "0.188.0",
     "wrangler": "4.131.1"
   }
 }

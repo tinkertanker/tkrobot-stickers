@@ -85,6 +85,24 @@ label {
   filter: drop-shadow(0 3px 3px rgb(0 0 0 / 10%));
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2.5vw, 2rem);
+}
+
+.header-link {
+  padding: 0.6rem 0;
+  color: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-underline-offset: 0.25em;
+}
+
+.header-link:hover {
+  color: var(--accent);
+}
+
 .collection {
   padding: clamp(1rem, 2vw, 2rem) 4vw 11rem;
 }
@@ -542,7 +560,7 @@ label {
 
 @media (max-width: 390px) {
   .select-all {
-    padding-top: 0;
+    padding: 0;
   }
 
   .select-all span {

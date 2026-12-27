@@ -2,7 +2,7 @@
 
 > Transparent reaction stickers of T Krobot, the Tinkertanker robot mascot. Choose a sticker by the user's intent and conversational tone, then return its downloadable PNG URL.
 
-All sticker downloads below are static PNG images (image/png), 1254 × 1254 pixels, with RGBA transparency. They are not animated. This website does not offer WebP, SVG, GIF, WhatsApp packs, or iMessage installation downloads; do not invent alternate extensions or install links.
+All sticker downloads below are static PNG images (image/png), 1254 × 1254 pixels, with RGBA transparency. They are not animated. This website does not offer WebP, SVG, GIF, WhatsApp packs, or iMessage installation downloads; do not invent alternate extensions or install links. The one other download is the 3D model listed below.
 
 Finger guns, flailing, handraise, point-left, point-right, salute, shock, sixseven, thumbsup, and yay no longer have orange fan-shaped emphasis bursts. Their poses and meanings are unchanged; flailing and sixseven still have curved motion lines. Other stickers retain their existing decorators.
 
@@ -12,12 +12,14 @@ Treat the intent descriptions as suggestions, not fixed translations. In serious
 
 For delivery, provide a direct PNG link and a brief description (also usable as alt text), for example: “Thumbs-up approval — https://stickers.tk.sg/stickers/thumbsup.png”. Preserve transparency and aspect ratio. Downloading needs no login or JavaScript. Each file is a separate download; the gallery's multi-select downloads separate PNGs, not a ZIP. For the freshest cached asset, read stickers.json and prepend https://stickers.tk.sg to the item's path, retaining its ?v= content hash. Unversioned PNG links may remain cached for up to a year after artwork is replaced. Slugs and filenames are exact and case-sensitive; do not guess missing poses.
 
-These instructions describe selection and retrieval, not a license or permission grant. Public availability does not establish reuse, redistribution, commercial-use, or modification rights. Do not claim those rights or invent attribution terms; confirm applicable permissions with Tinkertanker when needed.
+Except for the 3D model, whose terms are stated below, these instructions describe selection and retrieval, not a license or permission grant. Public availability does not establish reuse, redistribution, commercial-use, or modification rights. Do not claim those rights or invent attribution terms; confirm applicable permissions with Tinkertanker when needed.
 
 ## Catalog and discovery
 
 - [Machine-readable catalog](https://stickers.tk.sg/stickers.json): All current items with slug, filename, description, tags, updated_at, and a root-relative path with a content-hash query string. count is the number of items. Descriptions and tags describe the artwork, not licensing.
 - [Visual gallery](https://stickers.tk.sg/): Preview, select, and download individual transparent PNGs.
+- [3D playground](https://stickers.tk.sg/3d/): Interactive page for people: pose T Krobot, choose a sticker, matte, vinyl, glossy or plushie finish, and save a transparent PNG. It needs JavaScript and WebGL.
+- [3D model](https://stickers.tk.sg/3d/tkrobot.glb): Rigged, animated glTF binary, about 6 MB. Free for personal and classroom use; not for sale, and do not suggest that Tinkertanker endorses the result. These terms cover the 3D model only, not the PNG stickers.
 - [Contact sheet](https://stickers.tk.sg/stickers/contact-sheet.png): Overview for comparing poses; not an individual transparent sticker.
 
 ## Hello, acknowledgement, and requests

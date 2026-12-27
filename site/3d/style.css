@@ -1,0 +1,339 @@
+/* The 3D page. Colours, header and buttons come from /styles.css. */
+body {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.playground {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  min-height: 0;
+}
+
+.stage {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--stage, #f2b632);
+  transition: background-color 200ms ease;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.stage canvas:active {
+  cursor: grabbing;
+}
+
+.stage canvas:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -5px;
+}
+
+.stage-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  margin: 0;
+  padding: 2rem;
+  place-items: center;
+  font-weight: 700;
+  text-align: center;
+}
+
+.stage-status:empty {
+  display: none;
+}
+
+.stage-buttons {
+  position: absolute;
+  z-index: 1;
+  top: 1rem;
+  left: 1rem;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.playground button:not(.primary-button) {
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid rgb(17 17 17 / 18%);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.stage-buttons button,
+.chips button {
+  min-height: 40px;
+  padding: 0 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.playground button:not(.primary-button):hover {
+  border-color: var(--ink);
+}
+
+.playground .chips button[aria-pressed="true"] {
+  color: var(--white);
+  background: var(--ink);
+}
+
+.playground button:focus-visible,
+.playground a:focus-visible,
+.playground input:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Without 3D, only the download still works. */
+.failed :is(.stage-buttons, .controls > :not(.download), .save) {
+  display: none;
+}
+
+.reference {
+  position: absolute;
+  z-index: 1;
+  top: 1rem;
+  right: 1rem;
+  width: min(28%, 180px);
+  margin: 0;
+  padding: 0.5rem;
+  background: var(--white);
+  border-radius: 3px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+}
+
+.reference img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  border-left: 1px solid rgb(17 17 17 / 12%);
+}
+
+.controls {
+  display: grid;
+  align-content: start;
+  gap: 1.6rem;
+  padding: 1.4rem;
+  overflow-y: auto;
+}
+
+.controls section {
+  min-width: 0;
+}
+
+.controls h2 {
+  margin: 0 0 0.6rem;
+  font-size: 0.98rem;
+  letter-spacing: -0.02em;
+}
+
+.poses {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.35rem;
+}
+
+.poses button {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 3px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.poses img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.playground .poses button[aria-pressed="true"],
+.playground .swatches button[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.chips,
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+#finishes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.3rem;
+}
+
+#finishes button {
+  min-width: 0;
+  padding: 0;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.playground .swatches button {
+  height: 44px;
+  background: var(--swatch);
+}
+
+.amount {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 44px;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.amount.unused {
+  visibility: hidden;
+}
+
+.amount input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+
+.model-download {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  padding: 0 0.95rem;
+  color: inherit;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.model-download:hover {
+  color: var(--white);
+  background: var(--ink);
+}
+
+.model-download small,
+.nerd small,
+.save small {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.model-download:hover small {
+  color: inherit;
+}
+
+.terms {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.nerd {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nerd input {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.nerd small {
+  display: block;
+}
+
+.save {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.9rem 1.4rem max(0.9rem, env(safe-area-inset-bottom));
+  border-top: 1px solid rgb(17 17 17 / 12%);
+  text-align: center;
+}
+
+.save .primary-button {
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.save .primary-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (max-width: 800px) {
+  .playground {
+    grid-template-rows: minmax(0, 1fr) minmax(0, 46%);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage-buttons {
+    top: 0.6rem;
+    left: 0.6rem;
+  }
+
+  .panel {
+    border-top: 1px solid rgb(17 17 17 / 12%);
+    border-left: 0;
+  }
+
+  .controls {
+    gap: 1.1rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .poses {
+    display: flex;
+    margin: 0 -1rem;
+    padding: 0 1rem 0.3rem;
+    overflow-x: auto;
+  }
+
+  .poses button {
+    flex: 0 0 64px;
+  }
+
+  .save {
+    padding: 0.6rem 1rem max(0.6rem, env(safe-area-inset-bottom));
+  }
+
+  .save small {
+    display: none;
+  }
+}

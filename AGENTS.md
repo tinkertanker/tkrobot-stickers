@@ -34,7 +34,8 @@ Do **not** add unrelated brand assets, slide decks, checkerboard previews, or lo
 | `tools/scripts/` | Pack helpers: verify, contact sheet, site manifest, README sync, `export_chat_pack.py` |
 | `archive/` | Historical sources and rejected iterations — **not** the working pack |
 | `archive/course-illustrations/` | Accepted 16:9 course-body sketches (pose/label guide). Handoff source for tinkercademy.com body images, not heroes |
-| `site/` | Public gallery for stickers.tk.sg |
+| `site/` | Public gallery for stickers.tk.sg, with the 3D page in `site/3d/` |
+| `models/tkrobot-3d-opus/` | Rigged 3D T Krobot: sources, `tkrobot.glb`, print files. The 3D page is built from it |
 
 ### Agent quick map
 

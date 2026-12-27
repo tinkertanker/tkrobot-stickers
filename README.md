@@ -9,11 +9,12 @@ Browse and download the pack at [stickers.tk.sg](https://stickers.tk.sg).
 ## Files
 
 - `stickers/`: definitive 1254×1254 transparent PNG masters, with `manifest.json` as the authoritative catalogue (descriptions, tags, provenance) and `contact-sheet.png` as the visual overview.
+- `models/tkrobot-3d-opus/`: the rigged 3D T Krobot, its sources and print files.
 - `docs/`: generation guidance and skills; `references/hand-size-anchor.png` locks hand/finger scale.
 - `tools/scripts/`: pack verification, contact sheet, README sync, site manifest, and chat export helpers.
 - `archive/`: historical attempts and references; consult when a manifest `source_path` points there.
 
-No licence is granted by default; treat these as Tinkertanker mascot assets unless separately approved.
+No licence is granted by default; treat these as Tinkertanker mascot assets unless separately approved. One exception: the 3D model (`tkrobot.glb`) is free for personal and classroom use. Do not sell it, or suggest that Tinkertanker endorses what you make with it.
 
 ## iOS app
 
@@ -37,6 +38,8 @@ npm run build
 # With CLOUDFLARE_API_TOKEN supplied securely:
 npm run deploy
 ```
+
+The 3D page at `/3d/` lives in `site/3d/`. The build bundles it with three.js, compresses the model for the page, and offers the original `tkrobot.glb` as the download, so it needs `npm ci` first. After changing the model, rebuild it in `models/tkrobot-3d-opus/` and then rebuild the site.
 
 The build refreshes `site/stickers.json` and stages only the public site and pack in gitignored `dist/`, excluding iOS assets, archives, and credentials. PNGs use immutable caching; site files revalidate. `/healthz` returns `ok`.
 

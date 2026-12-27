@@ -19,6 +19,7 @@ def main() -> None:
         shutil.rmtree(OUTPUT)
     shutil.copytree(ROOT / "site", OUTPUT)
     shutil.copytree(ROOT / "stickers", OUTPUT / "stickers")
+    subprocess.run(["node", str(ROOT / "tools/scripts/build_3d_page.mjs")], check=True)
     (OUTPUT / "healthz").write_text("ok\n")
     (OUTPUT / "_headers").write_text(
         "/*\n"
@@ -32,6 +33,8 @@ def main() -> None:
         "/stickers/*\n"
         "  ! Cache-Control\n"
         "  Cache-Control: public, max-age=31536000, immutable\n"
+        "/3d/*.glb\n"
+        "  Content-Type: model/gltf-binary\n"
         "/healthz\n"
         "  Content-Type: text/plain; charset=utf-8\n"
     )

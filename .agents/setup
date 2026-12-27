@@ -38,6 +38,7 @@ PY
 }
 
 run_step "Install Python dependencies" ensure_python_dependencies
+run_step "Install site dependencies" npm ci
 run_step "Verify sticker pack" python3 tools/scripts/verify_pack.py
 
 printf '\nOrb setup complete.\n'
