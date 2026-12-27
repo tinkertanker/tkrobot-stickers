@@ -8,7 +8,7 @@ A rigged, animated 3D version of T Krobot, measured from `stickers/happy.png` an
 | `viewer.html` | Self-contained viewer: open it in a browser, no server or network needed |
 | `print/tkrobot-on-base.stl` | Watertight single piece on an oval base, 120 mm tall, millimetres, Z up |
 | `print/tkrobot-{black,grey,white,red,base}.stl` | The same piece split by colour for multi-material printing; import them together as one object |
-| `renders/` | Reference renders |
+| `renders/` | Reference renders, and `tkrobot-plushie-square.mp4` and `tkrobot-plushie-vertical.mp4`: 16-second looping clips for social media |
 
 The 3D model (`tkrobot.glb`) is free for personal and classroom use. Do not sell it, or suggest that Tinkertanker endorses what you make with it.
 
