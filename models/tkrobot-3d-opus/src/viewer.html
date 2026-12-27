@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T Krobot in 3D</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; grid-template: "poses stage" minmax(0, 1fr) "poses bar" auto / 196px minmax(0, 1fr); background: #f4f3ef; color: #17151a; font: 15px/1.4 system-ui, sans-serif; overflow: hidden; }
+  #stage { grid-area: stage; position: relative; min-height: 0; overflow: hidden; }
+  canvas { position: absolute; inset: 0; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  #poses { grid-area: poses; display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 6px; padding: 12px; overflow: auto; background: #fff; border-right: 2px solid #17151a; }
+  #poses button { aspect-ratio: 1; padding: 4px; }
+  #poses img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  #poses button[aria-pressed="true"] { background: #ffe08a; color: inherit; box-shadow: inset 0 0 0 2px #17151a; }
+  #reference { position: absolute; z-index: 1; top: 16px; right: 16px; width: min(24%, 210px); margin: 0; padding: 8px; background: #fff; border: 2px solid #17151a; border-radius: 12px; pointer-events: none; font-size: 14px; text-align: center; }
+  #reference[hidden] { display: none; }
+  #reference img { display: block; width: 100%; aspect-ratio: 1; }
+  .bar { grid-area: bar; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; padding: 8px 12px max(8px, env(safe-area-inset-bottom)); background: #fff; border-top: 2px solid #17151a; }
+  .views { display: flex; gap: 2px; }
+  button, label, select { font: inherit; color: inherit; }
+  button { min-height: 40px; padding: 0 12px; border: 0; border-radius: 7px; background: none; cursor: pointer; }
+  label { display: flex; align-items: center; gap: 7px; min-height: 40px; cursor: pointer; }
+  select { height: 36px; padding: 0 8px; background: #fff; border: 2px solid #17151a; border-radius: 7px; }
+  input { accent-color: #17151a; margin: 0; width: 16px; height: 16px; }
+  button:hover { background: #eceae4; }
+  .views button[aria-pressed="true"] { background: #17151a; color: #fff; }
+  :focus-visible { outline: 3px solid #f00; outline-offset: 1px; }
+  @media (max-width: 700px) {
+    body { grid-template: "stage" minmax(0, 1fr) "poses" auto "bar" auto / minmax(0, 1fr); }
+    #poses { display: flex; padding: 6px; border-right: 0; border-top: 2px solid #17151a; }
+    #poses button { flex: 0 0 64px; height: 64px; }
+    .bar { border-top: 0; padding-top: 0; gap: 0 12px; font-size: 14px; }
+    #reference { width: 104px; top: 10px; right: 10px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div id="poses" role="group" aria-label="Poses from the stickers"></div>
+<div id="stage">
+  <figure id="reference" hidden><img alt="Original sticker"><span></span></figure>
+</div>
+<div class="bar">
+  <div class="views" role="group" aria-label="View">
+    <button data-view="front">Front</button>
+    <button data-view="three-quarter">3/4</button>
+    <button data-view="side">Side</button>
+    <button data-view="back">Back</button>
+  </div>
+  <label>Face <select id="face"><option value="">From pose</option></select></label>
+  <label><input type="checkbox" id="motion">Motion</label>
+  <label><input type="checkbox" id="bones">Skeleton</label>
+  <label><input type="checkbox" id="outline" checked>Outline</label>
+</div>
+<script type="module">/*BUNDLE*/</script>
+</body>
+</html>
