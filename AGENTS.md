@@ -13,7 +13,8 @@ Do **not** add unrelated brand assets, slide decks, checkerboard previews, or lo
 ### Production hosting
 
 - `https://stickers.tk.sg` is served by **Cloudflare Workers Static Assets**, Worker `tkrobot-stickers`, in the **Tinkertanker** account. `wrangler.jsonc` is the deployment source of truth.
-- Build path: `site/` + `stickers/` → `npm run build` → ignored `dist/`. Deploy with `npm run deploy` only when authorized. See the Website section of `README.md` for credentials and release workflow setup.
+- Build path: `site/` + `stickers/` → `npm run build` → ignored `dist/`. Deploy only when authorized, and deploy from a Tinkertanker orb: `CLOUDFLARE_API_TOKEN="$CLOUDFLARE_API_KEY_TT" npm run deploy`, then check the live site.
+- Do **not** bother with GitHub deploys. The deploy workflow was removed on purpose, and pushing `main` or a `v*` tag deploys nothing. Don't add a workflow back or ask for a GitHub Cloudflare token unless someone asks for GitHub deploys.
 - The old Docker deployment on `dev.tk.sg` was stopped and disabled on 12 September 2026. Do **not** use `deploy.sh` for normal releases or re-enable that deployment. Its archived checkout/image, protected old path, and recovery runbook are documented in `README.md`.
 
 ### Where things live
