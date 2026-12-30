@@ -204,7 +204,7 @@ async function start() {
 
     const flat = look === "flat";
     outline.visible = flat;
-    neckline.visible = look !== "plush"; // it would poke out between the strands
+    neckline.visible = flat; // without the outline it reads as a stray mark
     flatLights.visible = flat;
     sun.visible = !flat;
     scene.environment = flat ? null : environment;
